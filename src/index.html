@@ -33,7 +33,7 @@ aside{display:flex;flex-direction:column;border-right:1px solid var(--line);min-
 .find{padding:12px 16px 0;display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:8px}
 input,select{height:46px;border:1.5px solid var(--line);border-radius:16px;background:var(--soft);padding:0 12px;width:100%}
 #chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px}
-#chips button{flex:none;min-height:38px;padding:0 12px;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;display:flex;align-items:center;gap:6px}
+#chips button{flex:none;min-height:32px;padding:0 10px;border:1.5px solid var(--line);border-radius:20px;background:var(--bg);font-size:14px;display:flex;align-items:center;gap:6px}
 #chips i{width:10px;height:10px;border-radius:50%}
 #chips [aria-pressed=true]{background:var(--co);color:var(--on);border-color:var(--co);font-weight:700}#chips [aria-pressed=true] i{box-shadow:0 0 0 2px var(--on)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px;border-block:1px solid var(--line);font-size:14px;min-height:48px}
@@ -69,15 +69,15 @@ input,select{height:46px;border:1.5px solid var(--line);border-radius:16px;backg
 .lb.nm span{transform:translate(-50%,13px);font-size:13px;font-weight:700;max-width:130px;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){
 body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
-header{height:64px;padding:0 16px}header svg{height:64px}h1{font-size:23px}header p{font-size:13px;margin-top:2px}
+header{height:56px;padding:0 16px}header svg{height:56px}h1{font-size:21px}header p{font-size:13px;margin-top:0}
 #wrap{grid-row:2;margin-bottom:-20px}
 aside{grid-row:3;border:0;height:var(--h,52vh);height:var(--h,52dvh);background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -4px 18px #5a2b1a2e;position:relative;z-index:2;transition:height .22s}
 aside.drag{transition:none}
-#grab{display:block;flex:none;height:26px;border:0;background:none;touch-action:none;cursor:grab;border-radius:22px 22px 0 0}
+#grab{display:block;flex:none;height:22px;border:0;background:none;touch-action:none;cursor:grab;border-radius:22px 22px 0 0}
 #grab::before{content:"";display:block;width:46px;height:5px;border-radius:3px;background:var(--dim);opacity:.45;margin:auto}
-.find{padding-top:2px;grid-template-columns:minmax(0,1fr) 124px}
-#chips{flex-wrap:nowrap;overflow-x:auto;flex:none;padding-block:8px;scrollbar-width:none}#chips button{min-height:44px;border-radius:22px;font-size:15px}
-.bar button{min-height:44px}.go b{font-size:17px}.go small{font-size:15px}
+.find{padding-top:0;gap:6px;grid-template-columns:minmax(0,1fr) 112px}input,select{height:38px;border-radius:13px;padding:0 10px}
+#chips{flex-wrap:nowrap;overflow-x:auto;flex:none;gap:5px;padding-block:7px;scrollbar-width:none}#chips button{min-height:32px;padding:0 10px;position:relative}#chips button::after{content:"";position:absolute;inset:-7px -2px}#chips i{width:8px;height:8px}
+.bar{min-height:40px;padding-block:3px;font-size:13px}.bar b{font-size:15px}.bar button{min-height:34px;padding:0 11px;font-size:13px}.go b{font-size:17px}.go small{font-size:15px}
 .act{flex-wrap:nowrap;gap:6px}.act a,.act button{flex:1;justify-content:center;padding:0 6px;white-space:nowrap}
 #wrap .leaflet-bottom{bottom:20px}
 }
