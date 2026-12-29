@@ -62,6 +62,10 @@ input,select{height:46px;border:1.5px solid var(--line);border-radius:16px;backg
 .leaflet-control-attribution{font-size:11px}
 .leaflet-touch .leaflet-bar,.leaflet-bar{border:0;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px #5a2b1a40}
 .leaflet-touch .leaflet-bar a,.leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:22px;background:var(--bg);color:var(--ink);border-color:var(--line)}
+#here{width:44px;height:44px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:0 2px 10px #5a2b1a40;display:grid;place-items:center;padding:0;cursor:pointer}
+#here svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}#here.on{color:light-dark(#1f74d1,#7db8f5)}#here[aria-busy=true] svg{animation:bk .8s infinite alternate}@keyframes bk{to{opacity:.25}}
+.me{width:18px!important;height:18px!important;margin:-9px 0 0 -9px!important;border-radius:50%;background:#1f74d1;border:3px solid #fff;box-shadow:0 0 0 2px #1f74d1,0 2px 8px #0006}
+#say{position:absolute;left:12px;right:68px;top:64px;z-index:1000;margin:0;width:fit-content;background:var(--ink);color:var(--bg);border-radius:14px;padding:9px 14px;font-size:14px}#say:empty{display:none}
 .lb{white-space:nowrap;font-size:13px;font-weight:500;width:auto!important;height:auto!important;pointer-events:none!important;text-shadow:0 0 3px var(--mbg),0 0 3px var(--mbg),0 0 3px var(--mbg),0 0 2px var(--mbg)}
 .lb span{display:block;transform:translate(-50%,-50%)}
 .lb.st{color:light-dark(#2b6f9e,#9fd0ee);font-weight:700}
@@ -107,7 +111,7 @@ dialog::backdrop{background:#3a1a1280}
 <div class="bar"><span id="count" aria-live="polite"></span><button id="mode"></button></div>
 <ul id="list"></ul>
 </aside>
-<div id="wrap"><div id="map" role="region" aria-label="가맹점 지도"></div><button id="info">지원금 안내</button><div id="load">가맹점을 불러오는 중…</div></div>
+<div id="wrap"><div id="map" role="region" aria-label="가맹점 지도"></div><button id="info">지원금 안내</button><p id="say" role="status"></p><div id="load">가맹점을 불러오는 중…</div></div>
 <dialog id="guide" aria-labelledby="gt"><div class="dh"><h2 id="gt">2026년 입학준비금 안내</h2><button id="gx">닫기</button></div><div class="db" tabindex="-1">
 <dl class="key"><div><dt>지원금</dt><dd>1인당 10만원</dd></div><div><dt>사용기간</dt><dd>지급일부터 1년</dd></div><div><dt>받는 방법</dt><dd>부천페이 카드</dd></div><div><dt>신청기간</dt><dd>3. 3. ~ 11. 30.</dd></div></dl>
 <p><b>안 쓰고 남은 금액은 부천시로 환수돼요.</b> 잔액이 있다면 기간 안에 꼭 쓰세요.</p>
@@ -117,7 +121,7 @@ dialog::backdrop{background:#3a1a1280}
 <h3>자주 묻는 질문</h3><details><summary>남은 금액은 어떻게 되나요?</summary><p>지급일로부터 1년 안에 쓰지 않은 금액은 부천시로 환수돼요.</p></details><details><summary>부천페이 카드가 꼭 있어야 하나요?</summary><p>네. 신청하는 보호자 이름의 카드로 지급돼서, 신청 전에 경기지역화폐 앱 회원가입과 카드 등록까지 마쳐야 해요. 카드는 앱이나 부천 시내 농협 13개 지점에서 만들 수 있어요.</p></details><details><summary>다른 지역 초등학교나 대안교육기관에 입학했어요</summary><p>입학일부터 신청일까지 계속 부천시에 주민등록이 있었다면 대상이에요. 단, 그 학교가 있는 지역에서 입학준비금(축하금)을 받았다면 받을 수 없어요.</p></details><details><summary>입학한 뒤에 이사했어요</summary><p>아이 주소가 부천시 안에서 바뀐 경우는 대상이에요. 다른 시·군·구로 옮겼거나, 입학일 다음 날 이후에 부천으로 전입했다면 대상이 아니에요.</p></details><details><summary>아이와 부모의 주민등록 주소가 달라요</summary><p>부모 또는 주민등록상 보호자가 아이 주소지의 동 행정복지센터에 방문해서 신청해요.</p></details><details><summary>외국인도 받을 수 있나요?</summary><p>주민등록에 올라 있지 않아 신청할 수 없어요.</p></details>
 <h3>문의</h3><p>부천시 평생교육과 032-625-4073<br>부천시 콜센터 032-320-3000</p>
 <p><a href="https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006002014001" target="_blank" rel="noopener">부천시청 안내 보기</a></p>
-<h3>이 지도의 가맹점 수</h3><p class="sm">부천시 목록은 1,530줄인데, 두 번 적힌 3곳을 한 번만 세어 1,527곳을 표시했어요. 이 페이지는 부천시민이 만든 것으로 부천시 공식 페이지가 아니에요. 정확한 내용은 부천시청 안내를 확인해 주세요.</p>
+<h3>이 지도의 가맹점 수</h3><p class="sm">부천시 목록은 1,530줄인데, 두 번 적힌 3곳을 한 번만 세어 1,527곳을 표시했어요. 이 페이지는 부천시민이 만든 것으로 부천시 공식 페이지가 아니에요. 정확한 내용은 부천시청 안내를 확인해 주세요.</p><h3>현재 위치</h3><p class="sm">버튼을 눌렀을 때만 확인하고, 이 화면에 표시하는 데만 써요. 저장하거나 다른 곳으로 보내지 않아요.</p>
 </div></dialog>
 <script src="leaflet.js"></script>
 <script>
@@ -167,7 +171,7 @@ function geo(){
   for(const s of match()){const k=spotKey(s);let v=g.get(k);if(!v)g.set(k,v={k,x:s.x,y:s.y,n:s.n,z:0,m:new Set()});v.z++;v.m.add(COL[s.c])}
   spots=[...g.values()].sort((a,b)=>a.z-b.z);
 }
-let dots,tags,ring,canvas,canvas2;
+let dots,tags,ring,me,canvas,canvas2;
 const rad=v=>(v.z>=30?16:v.z>=10?13:v.z>1?8:6)+(map.getZoom()>=15?3:0)-(map.getZoom()<13?(v.z<10?2:3):0);
 function draw(){
   if(!map)return;
@@ -199,6 +203,29 @@ function pick(){const s=shops[open],k=spot||(s?spotKey(s):''),v=spots.find(v=>v.
 $('chips').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(!c)return;if(c==='★')onlyFav=!onlyFav;else cats.has(c)?cats.delete(c):cats.add(c);refresh(onlyFav&&c==='★')};
 let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>refresh(true),250)};
 $('info').onclick=()=>{$('guide').showModal();$('guide').querySelector('.db').scrollTop=0};$('gx').onclick=()=>$('guide').close();$('guide').onclick=e=>{if(e.target===$('guide'))$('guide').close()};
+// 현재 위치: 누를 때 한 번만 확인하고, 저장하거나 보내지 않는다
+let sayT;const say=t=>{clearTimeout(sayT);$('say').textContent=t;if(t)sayT=setTimeout(()=>$('say').textContent='',7000)};
+function locate(){
+  const b=$('here');if(b.getAttribute('aria-busy')==='true')return;
+  if(!navigator.geolocation)return say('이 브라우저에서는 현재 위치를 쓸 수 없어요.');
+  b.setAttribute('aria-busy',true);say('현재 위치를 찾는 중이에요…');
+  navigator.geolocation.getCurrentPosition(({coords:c})=>{
+    b.setAttribute('aria-busy',false);me.clearLayers();
+    const at=[c.latitude,c.longitude];
+    if(!map.options.maxBounds.contains(at)){b.classList.remove('on');return say('지금 부천 밖에 계신 것 같아요. 부천 근처에서 다시 눌러 주세요.')}
+    b.classList.add('on');
+    L.circle(at,{renderer:canvas2,interactive:false,radius:Math.min(c.accuracy||0,1500),color:'#1f74d1',weight:1,fillColor:'#1f74d1',fillOpacity:.13}).addTo(me);
+    L.marker(at,{interactive:false,keyboard:false,zIndexOffset:1000,icon:L.divIcon({className:'me',iconSize:null})}).addTo(me);
+    spot=null;open=-1;inView=true;limit=60;pick();hold=false;
+    if(mob()&&sn===2)snap(1);
+    map.invalidateSize({pan:false});map.setView(at,c.accuracy>800?14:16,{animate:!calm()});
+    list();$('list').scrollTop=0;
+    say(c.accuracy>300?'위치가 정확하지 않을 수 있어요. 파란 원 안 어딘가예요.':'');
+  },e=>{
+    b.setAttribute('aria-busy',false);
+    say(e.code===1?'위치 권한이 꺼져 있어요. 휴대폰이나 브라우저 설정에서 위치를 허용해 주세요.':'현재 위치를 찾지 못했어요. 위치(GPS)를 켜고 다시 눌러 주세요.');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+}
 $('dong').onchange=()=>refresh(true);
 $('mode').onclick=()=>{if(spot){spot=null;open=-1;pick()}else inView=!inView;limit=60;list()};
 $('list').onclick=e=>{
@@ -275,12 +302,15 @@ async function get(n){const r=await fetch(n+'.json');if(!r.ok)throw new Error(n)
   chips();list();
   geo();
   // 1) 가맹점 점을 먼저 표시
-  map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:11,maxZoom:19,maxBounds:[[37.42,126.66],[37.58,126.91]],maxBoundsViscosity:.8,zoomAnimation:!calm()}).setView([37.503,126.784],innerWidth<760?12:13);
+  map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:11,maxZoom:19,maxBounds:L.latLngBounds([37.42,126.66],[37.58,126.91]),maxBoundsViscosity:.8,zoomAnimation:!calm()}).setView([37.503,126.784],innerWidth<760?12:13);
   L.control.zoom({position:'bottomright',zoomInTitle:'확대',zoomOutTitle:'축소'}).addTo(map);
+  const hc=L.control({position:'bottomright'});
+  hc.onAdd=()=>{const b=document.createElement('button');b.id='here';b.className='leaflet-control';b.title='현재 위치';b.setAttribute('aria-label','현재 위치');b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';b.onclick=locate;L.DomEvent.disableClickPropagation(b);return b};
+  hc.addTo(map);
   L.control.attribution({position:'bottomleft',prefix:false}).addAttribution('© OpenStreetMap contributors · Overture Maps').addTo(map);
   map.createPane('ring').style.zIndex=390;map.getPane('ring').style.pointerEvents='none';
   canvas=L.canvas({padding:.4});canvas2=L.canvas({padding:.4,pane:'ring'});
-  ring=L.layerGroup().addTo(map);dots=L.layerGroup().addTo(map);tags=L.layerGroup().addTo(map);
+  ring=L.layerGroup().addTo(map);dots=L.layerGroup().addTo(map);tags=L.layerGroup().addTo(map);me=L.layerGroup().addTo(map);
   const places=L.layerGroup().addTo(map);let P=[];
   const marks=()=>{places.clearLayers();const z=map.getZoom();for(const f of P){const k=f.properties.k;if(k==='bd')L.geoJSON(f,{interactive:false,renderer:canvas2,style:{color:pal().bd,weight:2,dashArray:'6 5',fill:false}}).addTo(places);else if(k==='st'?z>=13||/^(상동|부천|소사|역곡|원종|춘의)역$/.test(f.properties.n):z>=14&&z<17)label(f.geometry.coordinates[1],f.geometry.coordinates[0],k,f.properties.n).setZIndexOffset(-500).addTo(places)}};
   ready=true;$('load').remove();draw();list();
