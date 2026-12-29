@@ -103,7 +103,7 @@ dialog::backdrop{background:#3a1a1280}
 .db summary{padding:11px 0;min-height:44px;cursor:pointer;font-weight:500}.db details p{padding:0 0 12px}
 .db a{color:var(--co)}
 @media(max-width:480px){.dh h2{font-size:min(19px,4.4vw);letter-spacing:-.02em;white-space:nowrap}.key dd{font-size:17px;white-space:nowrap}.key div{padding:11px 12px}header svg{width:72px;margin-right:-4px}h1{font-size:min(20px,4.2vw);letter-spacing:-.02em;white-space:nowrap}}
-@media(max-width:385px){.w1{display:none}}@media(max-width:345px){.w2{display:none}h1{font-size:3.9vw}.dh h2{white-space:normal}}
+@media(max-width:385px){.w1{display:none}}@media(max-width:345px){.w2{display:none}h1{font-size:3.9vw}.dh h2{white-space:normal}}@media(max-width:480px){.jua h1{font-size:min(21px,4.6vw)}}
 </style></head><body>
 <header><div><h1>부천 초등학생 입학준비금 가맹점 지도</h1><p><a id="by" href="https://blog.naver.com/ssilylife" target="_blank" rel="noopener" aria-label="우세맘 블로그 열기">by 우세맘</a> · <span class="w1">가맹점 </span><span id="total"></span>곳 · 2026. 10. 26.<span class="w2"> 기준</span></p></div><svg viewBox="0 0 190 84" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 84q14-26 36-20 12-22 38-12 20-18 44 0 22-10 36 8 24-4 36 24z" fill="#fff" opacity=".45"/><g transform="translate(92 6)"><path d="M22 14q0-13 14-13t14 13" fill="none" stroke="#a83a2a" stroke-width="5"/><rect x="2" y="42" width="68" height="34" rx="10" fill="#c74f3b"/><path d="M8 34q0-24 28-24t28 24v44H8z" fill="#ee7a62"/><path d="M50 13q14 5 14 21v44H50z" fill="#d9624b"/><path d="M8 34q0-24 28-24t28 24v8q-28 12-56 0z" fill="#ff9880"/><rect x="17" y="52" width="38" height="26" rx="6" fill="#ffb8a3"/><path d="M17 60h38" stroke="#d9624b" stroke-width="2"/><rect x="31" y="40" width="10" height="13" rx="3" fill="#ffd76a"/></g><g transform="rotate(14 52 50)"><path d="M46 32l7-14 7 14z" fill="#ffe7c9"/><path d="M50.500 23l2.500-5 2.500 5z" fill="#47342e"/><path d="M46 32h14v58H46z" fill="#ffc94d"/><path d="M55 32h5v58h-5z" fill="#f0ad2c"/></g><g fill="#fff"><circle cx="20" cy="26" r="5"/><circle cx="28" cy="26" r="5"/><circle cx="17" cy="34" r="5"/><circle cx="31" cy="34" r="5"/><circle cx="24" cy="39" r="5"/></g><circle cx="24" cy="32" r="4.500" fill="#ffc94d"/></svg></header>
 <aside id="sheet">
@@ -128,6 +128,8 @@ dialog::backdrop{background:#3a1a1280}
 <script src="leaflet.js"></script>
 <script>
 {
+// 제목 글꼴이 떴을 때만 휴대폰 제목을 키운다(기본 글꼴은 폭이 넓어 그림과 겹친다)
+const jua=()=>document.fonts?.load('20px Jua','부천').then(f=>f.length&&document.documentElement.classList.add('jua')).catch(()=>{});jua();addEventListener('load',jua);
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // 업종 → 색
 const CATS=[['아동복','#e0668a'],['옷','#e0668a'],['내의','#e0668a'],['신발','#ec8440'],['가방','#ec8440'],['잡화','#ec8440'],['문구','#4590c4'],['서점','#4590c4'],['컴퓨터','#4590c4'],['스포츠','#4d9e68'],['자전거','#4d9e68'],['안경','#8c76cc'],['가구','#a07d5a'],['기타','#8a807b']];
